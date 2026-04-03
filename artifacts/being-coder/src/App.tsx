@@ -45,8 +45,8 @@ const NOTES = [
 ];
 
 const CONTACTS = [
-  { cls:"tg", icon:"fa-brands fa-telegram",  name:"Telegram",  sub:"@beingcoder07",         tag:"Fastest support",   href:"https://t.me/beingcoder07" },
-  { cls:"wa", icon:"fa-brands fa-whatsapp",  name:"WhatsApp",  sub:"+91 81160 36651",        tag:"General queries",   href:"https://wa.me/918116036651" },
+  { cls:"tg", icon:"fa-brands fa-telegram",  name:"Telegram",  sub:"@beingcodermain",         tag:"Fastest support",   href:"https://t.me/beingcodermain" },
+  { cls:"wa", icon:"fa-brands fa-whatsapp",  name:"WhatsApp",  sub:"+91 81160 36665",        tag:"General queries",   href:"https://wa.me/918116036665" },
   { cls:"ig", icon:"fa-brands fa-instagram", name:"Instagram", sub:"@beingcoder_",           tag:"Updates & reels",   href:"https://instagram.com/beingcoder" },
   { cls:"em", icon:"fa-solid fa-envelope",   name:"Email",     sub:"hello@beingcoder.in",    tag:"Formal requests",   href:"mailto:hello@beingcoder.in" },
 ];
@@ -550,9 +550,64 @@ function FreeCourses() {
   );
 }
 
+/* ─── Tutorial Modal ─────────────────────────── */
+function TutorialModal({ onClose }: { onClose: () => void }) {
+  useEffect(() => {
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    document.addEventListener("keydown", onKey);
+    return () => { document.body.style.overflow = ""; document.removeEventListener("keydown", onKey); };
+  }, [onClose]);
+
+  const steps = [
+    { icon:"fa-brands fa-telegram", color:"var(--tg)",  num:"1", title:"Join Telegram Channel", desc:'Click "Join on Telegram" and join @beingcodermain using the button or QR code below.' },
+    { icon:"fa-solid fa-paper-plane", color:"var(--blue-bright)", num:"2", title:'Send "ENROLL" Message', desc:'In the Telegram chat, type and send the word ENROLL to get your course access activated.' },
+    { icon:"fa-solid fa-folder-open", color:"var(--cyan)", num:"3", title:"Access Your Videos", desc:"Once approved, you'll find all video lectures pinned in the channel. Tap any to watch instantly." },
+    { icon:"fa-solid fa-download", color:"var(--green)", num:"4", title:"Download Notes & PDFs", desc:"All PDFs from the University Notes section are freely downloadable — no login required." },
+  ];
+
+  return (
+    <div className="modal-bg open" onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className="glass-modal tutorial-modal" style={{maxWidth:"520px"}}>
+        <button className="modal-x" onClick={onClose}><i className="fa-solid fa-xmark" /></button>
+        <div className="tutorial-header">
+          <div className="tutorial-icon"><i className="fa-solid fa-circle-play" /></div>
+          <h3 className="em-title" style={{marginBottom:".3rem"}}>How to Access Videos</h3>
+          <p className="em-sub">Follow these simple steps to unlock all course content</p>
+        </div>
+        <div className="tutorial-steps">
+          {steps.map((s, i) => (
+            <div key={i} className="tutorial-step">
+              <div className="tutorial-step-icon" style={{background:`linear-gradient(135deg,${s.color}33,${s.color}11)`,border:`1px solid ${s.color}44`,color:s.color}}>
+                <i className={s.icon} />
+              </div>
+              <div className="tutorial-step-body">
+                <div className="tutorial-step-title"><span className="tutorial-step-num">{s.num}</span>{s.title}</div>
+                <div className="tutorial-step-desc">{s.desc}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div style={{marginTop:"1.5rem",display:"flex",flexDirection:"column",gap:".7rem"}}>
+          <a href="https://t.me/beingcodermain" target="_blank" rel="noreferrer" className="btn-tg-primary" style={{width:"100%",justifyContent:"center",display:"flex"}}>
+            <i className="fa-brands fa-telegram" /> Join @beingcodermain
+          </a>
+          <div style={{textAlign:"center"}}>
+            <a href="https://t.me/beingcodermain" target="_blank" rel="noreferrer" style={{display:"inline-block"}}>
+              <img src="/tg-qr.jpeg" alt="Telegram QR" style={{width:"120px",borderRadius:"12px",border:"1px solid rgba(255,255,255,.12)"}} />
+            </a>
+            <div style={{fontSize:".72rem",color:"var(--t3)",marginTop:".4rem"}}>Scan QR to open Telegram</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /* ─── Notes ─────────────────────────────────── */
 function Notes() {
   const [cat, setCat] = useState("all");
+  const [showTutorial, setShowTutorial] = useState(false);
   const filtered = cat === "all" ? NOTES : NOTES.filter(n => n.cat === cat);
   const tabs = [
     { key:"all", label:"All" }, { key:"btech", label:"B.Tech" }, { key:"ece", label:"ECE" },
@@ -561,11 +616,22 @@ function Notes() {
   return (
     <section id="notes" className="section">
       <div className="section-divider" />
+      {showTutorial && <TutorialModal onClose={() => setShowTutorial(false)} />}
       <div className="container">
         <div className="sec-head reveal-up">
           <div className="sec-chip glass-chip blue-chip"><i className="fa-solid fa-graduation-cap" /> Academia</div>
           <h2 className="sec-title">University <span className="gradient-text-cyan">Notes</span></h2>
           <p className="sec-sub">Exam-ready PDFs curated & verified for engineering students</p>
+        </div>
+        <div className="tutorial-banner reveal-up" onClick={() => setShowTutorial(true)}>
+          <div className="tutorial-banner-left">
+            <div className="tutorial-banner-icon"><i className="fa-solid fa-circle-play" /></div>
+            <div>
+              <div className="tutorial-banner-title">How to Access Videos & Notes?</div>
+              <div className="tutorial-banner-sub">Watch our quick guide — learn how to unlock all course content in 3 simple steps</div>
+            </div>
+          </div>
+          <div className="tutorial-banner-btn"><i className="fa-solid fa-play" /> Watch Tutorial</div>
         </div>
         <div className="notes-tabs reveal-up">
           {tabs.map(t => (
@@ -619,15 +685,25 @@ function Enroll() {
                 <span className="trust-pill"><i className="fa-solid fa-headset" /> Direct Support</span>
                 <span className="trust-pill"><i className="fa-solid fa-users" /> Trusted by 1000+ Students</span>
               </div>
-              <div className="enroll-btns">
-                <a href="https://t.me/beingcoder07" target="_blank" rel="noreferrer" className="btn-tg-primary">
-                  <i className="fa-brands fa-telegram" /> Join on Telegram
+              <div className="enroll-btns-qr-row">
+                <div>
+                  <div className="enroll-btns">
+                    <a href="https://t.me/beingcodermain" target="_blank" rel="noreferrer" className="btn-tg-primary">
+                      <i className="fa-brands fa-telegram" /> Join on Telegram
+                    </a>
+                    <a href="https://t.me/beingcodermain" target="_blank" rel="noreferrer" className="btn-tg-handle">@beingcodermain</a>
+                  </div>
+                  <div className="enroll-note">
+                    <i className="fa-solid fa-circle-info" />
+                    After joining, message <strong>"ENROLL"</strong> to get your course access instantly.
+                  </div>
+                </div>
+                <a href="https://t.me/beingcodermain" target="_blank" rel="noreferrer" className="enroll-qr-card">
+                  <img src="/tg-qr.jpeg" alt="Telegram QR Code @beingcodermain" className="enroll-qr-img" />
+                  <div className="enroll-qr-label">
+                    <i className="fa-solid fa-qrcode" /> Scan to Join
+                  </div>
                 </a>
-                <a href="https://t.me/beingcoder07" target="_blank" rel="noreferrer" className="btn-tg-handle">@beingcoder07</a>
-              </div>
-              <div className="enroll-note">
-                <i className="fa-solid fa-circle-info" />
-                After joining, message <strong>"ENROLL"</strong> to get your course access instantly.
               </div>
             </div>
           </div>
@@ -683,8 +759,8 @@ function Footer() {
             </div>
             <p>Empowering India's next generation of tech talent through accessible, project-driven education.</p>
             <div className="f-socials">
-              <a href="https://t.me/beingcoder07" target="_blank" rel="noreferrer" className="fsoc"><i className="fa-brands fa-telegram" /></a>
-              <a href="https://wa.me/918116036651" target="_blank" rel="noreferrer" className="fsoc"><i className="fa-brands fa-whatsapp" /></a>
+              <a href="https://t.me/beingcodermain" target="_blank" rel="noreferrer" className="fsoc"><i className="fa-brands fa-telegram" /></a>
+              <a href="https://wa.me/918116036665" target="_blank" rel="noreferrer" className="fsoc"><i className="fa-brands fa-whatsapp" /></a>
               <a href="https://instagram.com/beingcoder" target="_blank" rel="noreferrer" className="fsoc"><i className="fa-brands fa-instagram" /></a>
               <a href="https://youtube.com/@beingcoder" target="_blank" rel="noreferrer" className="fsoc"><i className="fa-brands fa-youtube" /></a>
               <a href="https://github.com/beingcoder" target="_blank" rel="noreferrer" className="fsoc"><i className="fa-brands fa-github" /></a>
@@ -712,7 +788,7 @@ function Footer() {
             <h4>Support</h4>
             <ul>
               <li><a href="#contact" onClick={e => { e.preventDefault(); scrollTo("contact"); }}>Contact Us</a></li>
-              <li><a href="https://t.me/beingcoder07" target="_blank" rel="noreferrer">Telegram Support</a></li>
+              <li><a href="https://t.me/beingcodermain" target="_blank" rel="noreferrer">Telegram Support</a></li>
               <li><a href="#">Privacy Policy</a></li>
               <li><a href="#">Refund Policy</a></li>
             </ul>
@@ -757,10 +833,10 @@ function EnrollModal({ courseId, onClose }: { courseId: number | null; onClose: 
           <div className="em-step"><div className="em-step-num">2</div><div>Message <strong>"ENROLL"</strong> in the chat</div></div>
           <div className="em-step"><div className="em-step-num">3</div><div>Get instant course access</div></div>
         </div>
-        <a href="https://t.me/beingcoder07" target="_blank" rel="noreferrer" className="btn-tg-primary" style={{width:"100%",justifyContent:"center",display:"flex"}}>
+        <a href="https://t.me/beingcodermain" target="_blank" rel="noreferrer" className="btn-tg-primary" style={{width:"100%",justifyContent:"center",display:"flex"}}>
           <i className="fa-brands fa-telegram" /> Join on Telegram
         </a>
-        <a href="https://t.me/beingcoder07" target="_blank" rel="noreferrer" className="em-handle">@beingcoder07</a>
+        <a href="https://t.me/beingcodermain" target="_blank" rel="noreferrer" className="em-handle">@beingcodermain</a>
         <div className="em-trust">
           <span><i className="fa-solid fa-bolt" /> Instant Access</span>
           <span><i className="fa-solid fa-headset" /> Direct Support</span>
@@ -808,7 +884,7 @@ export default function App() {
       <Footer />
 
       {/* Floating Telegram Button */}
-      <a href="https://t.me/beingcoder07" target="_blank" rel="noreferrer" className="float-tg-btn" title="Chat on Telegram">
+      <a href="https://t.me/beingcodermain" target="_blank" rel="noreferrer" className="float-tg-btn" title="Chat on Telegram">
         <i className="fa-brands fa-telegram" />
         <span className="float-tg-pulse" />
       </a>
