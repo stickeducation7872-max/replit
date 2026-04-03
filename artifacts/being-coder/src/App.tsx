@@ -46,7 +46,7 @@ const NOTES = [
 
 const CONTACTS = [
   { cls:"tg", icon:"fa-brands fa-telegram",  name:"Telegram",  sub:"@beingcoder07",         tag:"Fastest support",   href:"https://t.me/beingcoder07" },
-  { cls:"wa", icon:"fa-brands fa-whatsapp",  name:"WhatsApp",  sub:"+91 98765 43210",        tag:"General queries",   href:"https://wa.me/919876543210" },
+  { cls:"wa", icon:"fa-brands fa-whatsapp",  name:"WhatsApp",  sub:"+91 81160 36651",        tag:"General queries",   href:"https://wa.me/918116036651" },
   { cls:"ig", icon:"fa-brands fa-instagram", name:"Instagram", sub:"@beingcoder_",           tag:"Updates & reels",   href:"https://instagram.com/beingcoder" },
   { cls:"em", icon:"fa-solid fa-envelope",   name:"Email",     sub:"hello@beingcoder.in",    tag:"Formal requests",   href:"mailto:hello@beingcoder.in" },
 ];
@@ -684,7 +684,7 @@ function Footer() {
             <p>Empowering India's next generation of tech talent through accessible, project-driven education.</p>
             <div className="f-socials">
               <a href="https://t.me/beingcoder07" target="_blank" rel="noreferrer" className="fsoc"><i className="fa-brands fa-telegram" /></a>
-              <a href="https://wa.me/919876543210" target="_blank" rel="noreferrer" className="fsoc"><i className="fa-brands fa-whatsapp" /></a>
+              <a href="https://wa.me/918116036651" target="_blank" rel="noreferrer" className="fsoc"><i className="fa-brands fa-whatsapp" /></a>
               <a href="https://instagram.com/beingcoder" target="_blank" rel="noreferrer" className="fsoc"><i className="fa-brands fa-instagram" /></a>
               <a href="https://youtube.com/@beingcoder" target="_blank" rel="noreferrer" className="fsoc"><i className="fa-brands fa-youtube" /></a>
               <a href="https://github.com/beingcoder" target="_blank" rel="noreferrer" className="fsoc"><i className="fa-brands fa-github" /></a>
