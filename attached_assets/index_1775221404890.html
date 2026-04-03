@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Being Coder — Master Skills That Actually Make Money</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- ═══════ ANIMATED BACKGROUND SYSTEM ═══════ -->
+  <div class="bg-system" aria-hidden="true">
+    <canvas id="meshCanvas"></canvas>
+    <!-- Glass morphic blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+    <div class="blob blob-5"></div>
+    <!-- Noise texture overlay -->
+    <div class="noise-overlay"></div>
+  </div>
+
+  <!-- ═══════ CURSOR GLOW ═══════ -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="cursor-dot"  id="cursorDot"></div>
+
+  <!-- ═══════ NAVBAR ═══════ -->
+  <nav class="navbar glass-nav" id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">
+        <div class="logo-glass">
+          <i class="fa-solid fa-code"></i>
+        </div>
+        <span>Being<strong>Coder</strong></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home"          class="nav-link active" onclick="closeNav()">Home</a></li>
+        <li><a href="#courses"       class="nav-link"        onclick="closeNav()">Courses</a></li>
+        <li><a href="#free-courses"  class="nav-link"        onclick="closeNav()">Free</a></li>
+        <li><a href="#notes"         class="nav-link"        onclick="closeNav()">Notes</a></li>
+        <li><a href="#enroll"        class="nav-link"        onclick="closeNav()">Enroll</a></li>
+        <li><a href="#contact"       class="nav-link"        onclick="closeNav()">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="glass-btn-sm" onclick="openModal('authModal')">
+          <i class="fa-solid fa-user"></i> Login
+        </button>
+        <button class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════ HERO ═══════ -->
+  <section id="home" class="hero">
+    <div class="hero-left">
+      <div class="hero-pill glass-pill reveal-up" style="--d:0s">
+        <span class="pill-dot"></span>
+        India's #1 Coding Platform · 15K+ Students
+      </div>
+
+      <h1 class="hero-h1 reveal-up" style="--d:.1s">
+        Master Skills That<br/>
+        <span class="gradient-text">Actually Make Money</span>
+      </h1>
+
+      <p class="hero-para reveal-up" style="--d:.2s">
+        Learn real-world coding, development & high-income skills. Hands-on projects. Expert mentors. Zero fluff.
+      </p>
+
+      <div class="hero-btns reveal-up" style="--d:.3s">
+        <a href="#courses" class="btn-glass-primary">
+          <i class="fa-solid fa-rocket"></i> Explore Courses
+        </a>
+        <a href="#free-courses" class="btn-glass-ghost">
+          <i class="fa-solid fa-play-circle"></i> Start Free
+        </a>
+      </div>
+
+      <div class="hero-stats reveal-up" style="--d:.4s">
+        <div class="hstat-glass">
+          <div class="hstat-num">15K<span>+</span></div>
+          <div class="hstat-lbl">Students</div>
+        </div>
+        <div class="hstat-sep"></div>
+        <div class="hstat-glass">
+          <div class="hstat-num">250<span>+</span></div>
+          <div class="hstat-lbl">Courses</div>
+        </div>
+        <div class="hstat-sep"></div>
+        <div class="hstat-glass">
+          <div class="hstat-num">4.9<span>★</span></div>
+          <div class="hstat-lbl">Rating</div>
+        </div>
+        <div class="hstat-sep"></div>
+        <div class="hstat-glass">
+          <div class="hstat-num">100<span>%</span></div>
+          <div class="hstat-lbl">Certified</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right reveal-right" style="--d:.2s">
+      <!-- Central glass card -->
+      <div class="hero-glass-card">
+        <div class="hcard-glow"></div>
+        <div class="hcard-header">
+          <div class="hcard-avatar">
+            <i class="fa-solid fa-terminal"></i>
+          </div>
+          <div>
+            <div class="hcard-title">Full Stack Dev</div>
+            <div class="hcard-sub">Live Batch • 48 Hrs</div>
+          </div>
+          <div class="hcard-badge">LIVE</div>
+        </div>
+        <div class="hcard-code">
+          <span class="code-line"><span class="kw">const</span> <span class="var">skill</span> = <span class="str">"fullstack"</span>;</span>
+          <span class="code-line"><span class="kw">const</span> <span class="var">salary</span> = <span class="num">₹8L+</span>;</span>
+          <span class="code-line"><span class="fn">beingCoder</span>(<span class="var">skill</span>) <span class="cm">// ✓</span></span>
+        </div>
+        <div class="hcard-progress">
+          <div class="prog-label">
+            <span>Course Progress</span><span>72%</span>
+          </div>
+          <div class="prog-bar"><div class="prog-fill" style="width:72%"></div></div>
+        </div>
+        <div class="hcard-students">
+          <div class="student-avatars">
+            <div class="s-av" style="background:linear-gradient(135deg,#667eea,#764ba2)">R</div>
+            <div class="s-av" style="background:linear-gradient(135deg,#f093fb,#f5576c)">A</div>
+            <div class="s-av" style="background:linear-gradient(135deg,#4facfe,#00f2fe)">K</div>
+            <div class="s-av" style="background:linear-gradient(135deg,#43e97b,#38f9d7)">S</div>
+          </div>
+          <span>+1.2K enrolled this week</span>
+        </div>
+      </div>
+
+      <!-- Floating glass orbs -->
+      <div class="float-orb orb-python">
+        <i class="fa-brands fa-python"></i>
+        <span>Python</span>
+      </div>
+      <div class="float-orb orb-react">
+        <i class="fa-brands fa-react"></i>
+        <span>React</span>
+      </div>
+      <div class="float-orb orb-js">
+        <i class="fa-brands fa-js"></i>
+        <span>JS</span>
+      </div>
+      <div class="float-orb orb-db">
+        <i class="fa-solid fa-database"></i>
+        <span>SQL</span>
+      </div>
+      <div class="float-orb orb-node">
+        <i class="fa-brands fa-node-js"></i>
+        <span>Node</span>
+      </div>
+
+      <!-- Mini notification card -->
+      <div class="hero-notif">
+        <div class="notif-icon"><i class="fa-solid fa-bolt"></i></div>
+        <div>
+          <div class="notif-title">Priya just enrolled</div>
+          <div class="notif-sub">Full Stack Development</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-hint">
+      <div class="scroll-icon"></div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- ═══════ COURSES ═══════ -->
+  <section id="courses" class="section">
+    <div class="container">
+      <div class="sec-head reveal-up">
+        <div class="sec-chip glass-chip">
+          <i class="fa-solid fa-layer-group"></i> Premium Courses
+        </div>
+        <h2 class="sec-title">Build Skills. <span class="gradient-text">Earn More.</span></h2>
+        <p class="sec-sub">Industry-aligned courses built by engineers who have been in the trenches</p>
+      </div>
+
+      <!-- Glass search + filter -->
+      <div class="ctrl-bar reveal-up">
+        <div class="glass-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="courseSearch" placeholder="Search courses, skills, topics…" oninput="filterCourses()"/>
+        </div>
+        <div class="chips-row">
+          <button class="chip active" onclick="setFilter('all',this)">All</button>
+          <button class="chip" onclick="setFilter('free',this)">Free</button>
+          <button class="chip" onclick="setFilter('paid',this)">Premium</button>
+          <button class="chip" onclick="setFilter('web',this)">Web Dev</button>
+          <button class="chip" onclick="setFilter('ai',this)">AI / ML</button>
+          <button class="chip" onclick="setFilter('design',this)">Design</button>
+          <button class="chip" onclick="setFilter('devops',this)">DevOps</button>
+        </div>
+      </div>
+
+      <div class="courses-grid" id="coursesGrid"></div>
+    </div>
+  </section>
+
+  <!-- ═══════ FREE COURSES ═══════ -->
+  <section id="free-courses" class="section">
+    <div class="container">
+      <div class="sec-head reveal-up">
+        <div class="sec-chip glass-chip green-chip">
+          <i class="fa-solid fa-gift"></i> 100% Free · No Card Needed
+        </div>
+        <h2 class="sec-title">Start Learning <span class="gradient-text-green">Today</span></h2>
+        <p class="sec-sub">Zero cost. Zero barrier. Just open and learn.</p>
+      </div>
+      <div class="free-grid" id="freeGrid"></div>
+    </div>
+  </section>
+
+  <!-- ═══════ UNIVERSITY NOTES ═══════ -->
+  <section id="notes" class="section">
+    <div class="container">
+      <div class="sec-head reveal-up">
+        <div class="sec-chip glass-chip blue-chip">
+          <i class="fa-solid fa-graduation-cap"></i> Academia
+        </div>
+        <h2 class="sec-title">University <span class="gradient-text-cyan">Notes</span></h2>
+        <p class="sec-sub">Exam-ready PDFs curated & verified for engineering students</p>
+      </div>
+
+      <div class="notes-tabs reveal-up">
+        <button class="ntab active" onclick="setNotesTab('all',this)">All</button>
+        <button class="ntab" onclick="setNotesTab('btech',this)">B.Tech</button>
+        <button class="ntab" onclick="setNotesTab('ece',this)">ECE</button>
+        <button class="ntab" onclick="setNotesTab('cse',this)">CSE</button>
+        <button class="ntab" onclick="setNotesTab('mech',this)">Mechanical</button>
+        <button class="ntab" onclick="setNotesTab('civil',this)">Civil</button>
+      </div>
+
+      <div class="notes-grid" id="notesGrid"></div>
+    </div>
+  </section>
+
+  <!-- ═══════ ENROLL VIA TELEGRAM ═══════ -->
+  <section id="enroll" class="section">
+    <div class="container">
+      <div class="enroll-glass reveal-up">
+        <div class="enroll-glow-1"></div>
+        <div class="enroll-glow-2"></div>
+        <div class="enroll-inner">
+          <div class="enroll-icon-wrap">
+            <div class="enroll-icon">
+              <i class="fa-brands fa-telegram"></i>
+            </div>
+          </div>
+          <div class="enroll-text">
+            <div class="sec-chip glass-chip" style="margin-bottom:1rem">
+              <i class="fa-solid fa-bolt"></i> Instant Access
+            </div>
+            <h2 class="sec-title" style="margin-bottom:.75rem">
+              Enroll Now via <span class="gradient-text-tg">Telegram</span>
+            </h2>
+            <p class="enroll-sub">Get instant access to your course through our Telegram community. No complicated checkout. Direct support from our team.</p>
+            <div class="trust-pills">
+              <span class="trust-pill"><i class="fa-solid fa-bolt"></i> Instant Access</span>
+              <span class="trust-pill"><i class="fa-solid fa-headset"></i> Direct Support</span>
+              <span class="trust-pill"><i class="fa-solid fa-users"></i> Trusted by 1000+ Students</span>
+            </div>
+            <div class="enroll-btns">
+              <a href="https://t.me/beingcoder07" target="_blank" class="btn-tg-primary">
+                <i class="fa-brands fa-telegram"></i> Join on Telegram
+              </a>
+              <a href="https://t.me/beingcoder07" target="_blank" class="btn-tg-handle">
+                @beingcoder07
+              </a>
+            </div>
+            <div class="enroll-note">
+              <i class="fa-solid fa-circle-info"></i>
+              After joining, message <strong>"ENROLL"</strong> to get your course access instantly.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ CONTACT ═══════ -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="sec-head reveal-up">
+        <div class="sec-chip glass-chip">
+          <i class="fa-solid fa-headset"></i> Get In Touch
+        </div>
+        <h2 class="sec-title">We Reply <span class="gradient-text">Instantly</span></h2>
+        <p class="sec-sub">Reach us on any platform — usually within minutes</p>
+      </div>
+      <div class="contact-grid" id="contactGrid"></div>
+    </div>
+  </section>
+
+  <!-- ═══════ FOOTER ═══════ -->
+  <footer class="footer glass-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="logo-glass sm"><i class="fa-solid fa-code"></i></div>
+            <span>Being<strong>Coder</strong></span>
+          </div>
+          <p>Empowering India's next generation of tech talent through accessible, project-driven education.</p>
+          <div class="f-socials">
+            <a href="https://t.me/beingcoder07"     target="_blank" class="fsoc"><i class="fa-brands fa-telegram"></i></a>
+            <a href="https://wa.me/919876543210"    target="_blank" class="fsoc"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="https://instagram.com/beingcoder" target="_blank" class="fsoc"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://youtube.com/@beingcoder"  target="_blank" class="fsoc"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://github.com/beingcoder"    target="_blank" class="fsoc"><i class="fa-brands fa-github"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="#courses">All Courses</a></li>
+            <li><a href="#free-courses">Free Courses</a></li>
+            <li><a href="#notes">University Notes</a></li>
+            <li><a href="#enroll">Enroll via Telegram</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="#courses">Web Development</a></li>
+            <li><a href="#courses">AI & Machine Learning</a></li>
+            <li><a href="#courses">UI/UX Design</a></li>
+            <li><a href="#courses">DevOps & Cloud</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#contact">Contact Us</a></li>
+            <li><a href="https://t.me/beingcoder07" target="_blank">Telegram Support</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Refund Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 <strong>Being Coder</strong>. All rights reserved.</p>
+        <p>Made with <i class="fa-solid fa-heart" style="color:#f43f5e"></i> in India 🇮🇳</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════ FLOATING CONTACT BUTTON ═══════ -->
+  <a href="https://t.me/beingcoder07" target="_blank" class="float-tg-btn" title="Chat on Telegram">
+    <i class="fa-brands fa-telegram"></i>
+    <span class="float-tg-pulse"></span>
+  </a>
+
+  <!-- ═══════ ENROLL MODAL ═══════ -->
+  <div class="modal-bg" id="enrollModal" onclick="bgClose(event,'enrollModal')">
+    <div class="glass-modal enroll-modal">
+      <button class="modal-x" onclick="closeModal('enrollModal')"><i class="fa-solid fa-xmark"></i></button>
+      <div class="em-glow"></div>
+      <div class="em-icon"><i class="fa-brands fa-telegram"></i></div>
+      <h3 class="em-title">Enroll in <span id="enrollCourseName">this Course</span></h3>
+      <p class="em-sub">Get instant access through Telegram — no payment hassle, direct support.</p>
+      <div class="em-steps">
+        <div class="em-step">
+          <div class="em-step-num">1</div>
+          <div>Click "Join on Telegram" below</div>
+        </div>
+        <div class="em-step">
+          <div class="em-step-num">2</div>
+          <div>Message <strong>"ENROLL"</strong> in the chat</div>
+        </div>
+        <div class="em-step">
+          <div class="em-step-num">3</div>
+          <div>Get instant course access</div>
+        </div>
+      </div>
+      <a href="https://t.me/beingcoder07" target="_blank" class="btn-tg-primary btn-full-w">
+        <i class="fa-brands fa-telegram"></i> Join on Telegram
+      </a>
+      <a href="https://t.me/beingcoder07" target="_blank" class="em-handle">@beingcoder07</a>
+      <div class="em-trust">
+        <span><i class="fa-solid fa-bolt"></i> Instant Access</span>
+        <span><i class="fa-solid fa-headset"></i> Direct Support</span>
+        <span><i class="fa-solid fa-users"></i> 1000+ Students</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ AUTH MODAL ═══════ -->
+  <div class="modal-bg" id="authModal" onclick="bgClose(event,'authModal')">
+    <div class="glass-modal auth-modal">
+      <button class="modal-x" onclick="closeModal('authModal')"><i class="fa-solid fa-xmark"></i></button>
+      <div class="am-logo">
+        <div class="logo-glass"><i class="fa-solid fa-code"></i></div>
+        <span>Being<strong>Coder</strong></span>
+      </div>
+      <div class="am-tabs">
+        <button class="am-tab active" id="loginTab" onclick="switchAuth('login')">Login</button>
+        <button class="am-tab" id="signupTab" onclick="switchAuth('signup')">Sign Up</button>
+      </div>
+      <div id="loginPane">
+        <div class="glass-field">
+          <label>Email</label>
+          <div class="field-wrap"><i class="fa-solid fa-envelope"></i><input type="email" placeholder="you@example.com"/></div>
+        </div>
+        <div class="glass-field">
+          <label>Password</label>
+          <div class="field-wrap"><i class="fa-solid fa-lock"></i><input type="password" placeholder="••••••••"/></div>
+        </div>
+        <button class="btn-glass-primary btn-full-w" style="margin-top:.5rem">Login <i class="fa-solid fa-arrow-right"></i></button>
+        <p class="am-foot">No account? <a onclick="switchAuth('signup')">Sign up free</a></p>
+      </div>
+      <div id="signupPane" style="display:none">
+        <div class="glass-field">
+          <label>Full Name</label>
+          <div class="field-wrap"><i class="fa-solid fa-user"></i><input type="text" placeholder="Your Full Name"/></div>
+        </div>
+        <div class="glass-field">
+          <label>Email</label>
+          <div class="field-wrap"><i class="fa-solid fa-envelope"></i><input type="email" placeholder="you@example.com"/></div>
+        </div>
+        <div class="glass-field">
+          <label>Password</label>
+          <div class="field-wrap"><i class="fa-solid fa-lock"></i><input type="password" placeholder="Create a password"/></div>
+        </div>
+        <button class="btn-glass-primary btn-full-w" style="margin-top:.5rem">Create Account <i class="fa-solid fa-arrow-right"></i></button>
+        <p class="am-foot">Have an account? <a onclick="switchAuth('login')">Login</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
