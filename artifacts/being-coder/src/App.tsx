@@ -47,8 +47,8 @@ const NOTES = [
 const CONTACTS = [
   { cls:"tg", icon:"fa-brands fa-telegram",  name:"Telegram",  sub:"@beingcodermain",         tag:"Fastest support",   href:"https://t.me/beingcodermain" },
   { cls:"wa", icon:"fa-brands fa-whatsapp",  name:"WhatsApp",  sub:"+91 81160 36665",        tag:"General queries",   href:"https://wa.me/918116036665" },
-  { cls:"ig", icon:"fa-brands fa-instagram", name:"Instagram", sub:"@beingcoder_",           tag:"Updates & reels",   href:"https://instagram.com/beingcoder" },
-  { cls:"em", icon:"fa-solid fa-envelope",   name:"Email",     sub:"hello@beingcoder.in",    tag:"Formal requests",   href:"mailto:hello@beingcoder.in" },
+  { cls:"ig", icon:"fa-brands fa-instagram", name:"Instagram", sub:"@being.codera",           tag:"Updates & reels",   href:"https://www.instagram.com/being.codera" },
+  { cls:"em", icon:"fa-solid fa-envelope",   name:"Email",     sub:"bhulgfhh543@gmail.com",    tag:"Formal requests",   href:"mailto:bhulgfhh543@gmail.com" },
 ];
 
 const NOTIFICATIONS = [
@@ -761,7 +761,7 @@ function Footer() {
             <div className="f-socials">
               <a href="https://t.me/beingcodermain" target="_blank" rel="noreferrer" className="fsoc"><i className="fa-brands fa-telegram" /></a>
               <a href="https://wa.me/918116036665" target="_blank" rel="noreferrer" className="fsoc"><i className="fa-brands fa-whatsapp" /></a>
-              <a href="https://instagram.com/beingcoder" target="_blank" rel="noreferrer" className="fsoc"><i className="fa-brands fa-instagram" /></a>
+              <a href="https://www.instagram.com/being.codera" target="_blank" rel="noreferrer" className="fsoc"><i className="fa-brands fa-instagram" /></a>
               <a href="https://youtube.com/@beingcoder" target="_blank" rel="noreferrer" className="fsoc"><i className="fa-brands fa-youtube" /></a>
               <a href="https://github.com/beingcoder" target="_blank" rel="noreferrer" className="fsoc"><i className="fa-brands fa-github" /></a>
             </div>
